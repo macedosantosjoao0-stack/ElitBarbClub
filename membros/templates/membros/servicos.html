@@ -1,0 +1,58 @@
+{% extends 'membros/base.html' %}
+{% load static %}
+
+{% block title %}Serviços - Barbearia{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-3">
+
+    <h1 class="section-title text-center">
+        <i class="fas fa-scissors icon"></i> Nossos <span>Serviços</span>
+    </h1>
+    <div class="section-divider"></div>
+    <p class="section-subtitle text-center">Escolha o serviço ideal para você</p>
+
+    <div class="row">
+        {% for servico in servicos %}
+            <div class="col-md-4 mb-4">
+                <div class="servico-card">
+                    <div class="img-wrapper">
+                        {% if servico.imagem %}
+                            <img src="{{ servico.imagem.url }}" alt="{{ servico.nome }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/400x220/1a1a2e/666?text={{ servico.nome }}" alt="{{ servico.nome }}">
+                        {% endif %}
+                        <div class="overlay"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-cut"></i> {{ servico.nome }}
+                        </h5>
+                        <p class="descricao">{{ servico.descricao }}</p>
+                        <p class="preco">R$ {{ servico.preco }}</p>
+                        <p class="duracao">
+                            <i class="far fa-clock"></i> {{ servico.duracao }} minutos
+                        </p>
+                        <span class="badge-disponivel">
+                            <i class="fas fa-check-circle"></i> Disponível
+                        </span>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning text-center" style="background: var(--card-bg); border: 1px solid rgba(255,255,255,0.04); color: #c8c0b8;">
+                    <i class="fas fa-exclamation-triangle"></i> Nenhum serviço disponível no momento.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'membros:home' %}" class="btn" style="background: rgba(255,255,255,0.04); color: #c8c0b8; padding: 12px 35px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s;">
+            <i class="fas fa-arrow-left"></i> Voltar ao Início
+        </a>
+    </div>
+
+</div>
+{% endblock %}
