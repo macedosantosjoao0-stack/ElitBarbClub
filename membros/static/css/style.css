@@ -1,5 +1,5 @@
 /* ============================================
-   BARBEARIA - CSS COMPLETO
+   BARBEARIA - CSS OTIMIZADO E ORGANIZADO
    ============================================ */
 
 /* ===== CORES ===== */
@@ -7,79 +7,71 @@
     --gold: #d4a849;
     --gold-light: #f0d68a;
     --dark: #0a0a12;
+    --card: #14141f;
 }
 
-/* ===== CORPO ===== */
+/* ===== GERAL ===== */
 body {
-    background: #0a0a12;
+    background: var(--dark);
     color: #e8e0d8;
     font-family: 'Segoe UI', sans-serif;
     padding-top: 76px;
 }
 
 /* ============================================
-   NAVBAR COM 3 LINHAS (BRANCA, DOURADA, BRANCA)
+   NAVBAR
    ============================================ */
 .navbar {
     background: #0d0d1a !important;
-    padding: 18px 0 !important;
+    padding: 12px 20px !important;  /* ← AUMENTEI O PADDING LATERAL */
     position: fixed !important;
     top: 0 !important;
     width: 100% !important;
     z-index: 1000 !important;
-    /* 3 LINHAS NA PARTE INFERIOR DA NAVBAR */
-    border-bottom: 2px solid #ffffff !important;
-    box-shadow: 
-        0 4px 0 #ffffff,
-        0 8px 0 #d4a849 !important;
+    border-bottom: 2px solid var(--gold) !important;
 }
 
-/* ===== COR DO TEXTO DA NAVBAR ===== */
 .navbar-brand {
-    color: #d4a849 !important;
-    font-size: 1.8rem !important;
+    color: var(--gold) !important;
+    font-size: 1.3rem !important;
     font-weight: 700 !important;
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
 }
 
 .navbar-brand img {
-    height: 40px;
-    width: auto;
+    height: 40px !important;
+    width: auto !important;
 }
 
 .nav-link {
     color: #c8c0b8 !important;
+    font-size: 0.9rem !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    transition: 0.3s !important;
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: #d4a849 !important;
+    color: var(--gold) !important;
 }
 
-/* ============================================
-   NAVBAR TOGGLER (ÍCONE DO MENU)
-   2 linhas brancas em cima + 1 dourada embaixo
-   LINHAS MAIS FINAS
-   ============================================ */
-
-/* Remove o fundo e borda padrão do botão */
+/* ===== TOGGLER ===== */
 .navbar-toggler {
     border: none !important;
     padding: 10px !important;
     background: transparent !important;
-    position: relative !important;
-    width: 50px !important;
-    height: 44px !important;
+    margin-left: auto !important;
 }
 
 .navbar-toggler:focus {
     box-shadow: none !important;
-    outline: none !important;
 }
 
-/* Esconde o ícone padrão do Bootstrap */
 .navbar-toggler-icon {
     background-image: none !important;
     position: relative !important;
@@ -88,72 +80,63 @@ body {
     display: block !important;
 }
 
-/* LINHA 1 - BRANCA (topo) - FINA */
-.navbar-toggler-icon::before {
-    content: '' !important;
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 2px !important;
-    background: #ffffff !important;
-    border-radius: 2px !important;
-    transition: all 0.3s ease !important;
-}
-
-/* LINHA 2 - BRANCA (meio) - FINA */
+.navbar-toggler-icon::before,
 .navbar-toggler-icon::after {
     content: '' !important;
     position: absolute !important;
-    top: 9px !important;
     left: 0 !important;
     width: 100% !important;
     height: 2px !important;
-    background: #ffffff !important;
+    background: #fff !important;
     border-radius: 2px !important;
-    transition: all 0.3s ease !important;
+    transition: 0.3s !important;
 }
 
-/* LINHA 3 - DOURADA (baixo) - FINA */
+.navbar-toggler-icon::before {
+    top: 0 !important;
+}
+
+.navbar-toggler-icon::after {
+    top: 10px !important;
+}
+
 .navbar-toggler-icon .linha-dourada {
     position: absolute !important;
     bottom: 0 !important;
     left: 0 !important;
     width: 100% !important;
     height: 2px !important;
-    background: #d4a849 !important;
+    background: var(--gold) !important;
     border-radius: 2px !important;
-    transition: all 0.3s ease !important;
+    transition: 0.3s !important;
 }
 
-/* Efeito quando o menu está aberto (vira um X) */
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
     transform: rotate(45deg) !important;
-    top: 9px !important;
+    top: 10px !important;
 }
 
 .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
     transform: rotate(-45deg) !important;
-    top: 9px !important;
+    top: 10px !important;
 }
 
-.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon .linha-dourada {
+.navbar-toggler[aria-expanded="true"] .linha-dourada {
     opacity: 0 !important;
 }
 
 /* ============================================
-   HERO COM IMAGEM DE FUNDO (banner.png)
+   HERO
    ============================================ */
 .hero {
-    background: linear-gradient(rgba(13, 13, 26, 0.70), rgba(13, 13, 26, 0.85)), 
-                url('/static/images/banner.png');
+    background: linear-gradient(rgba(13, 13, 26, 0.7), rgba(13, 13, 26, 0.85)),
+        url('/static/images/banner.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     padding: 100px 0 80px;
     text-align: center;
-    border-bottom: 2px solid #d4a849;
-    margin-top: 0;
+    border-bottom: 2px solid var(--gold);
     min-height: 450px;
     display: flex;
     align-items: center;
@@ -161,12 +144,12 @@ body {
 
 .hero h1 {
     font-size: 3rem;
-    color: white;
+    color: #fff;
     font-weight: 700;
 }
 
 .hero h1 .highlight {
-    color: #d4a849;
+    color: var(--gold);
 }
 
 .hero p {
@@ -175,33 +158,58 @@ body {
 }
 
 .btn-hero {
-    background: #d4a849;
-    color: #0a0a12;
+    background: var(--gold);
+    color: var(--dark);
     padding: 14px 45px;
     border-radius: 50px;
     font-weight: 700;
     text-decoration: none;
     display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-hero:hover {
+    background: var(--gold-light);
+    transform: scale(1.05);
+}
+
+.hero-marca {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 20px rgba(212, 168, 73, 0.3);
+    margin-top: 20px;
+}
+
+.hero-marca small {
+    display: block;
+    font-size: 1rem;
+    color: #888;
+    letter-spacing: 4px;
+    font-weight: 300;
 }
 
 /* ============================================
    TÍTULOS
    ============================================ */
 .section-title {
-    color: white;
+    color: #fff;
     font-size: 2.5rem;
     font-weight: 700;
 }
 
 .section-title span {
-    color: #d4a849;
+    color: var(--gold);
 }
 
 .section-divider {
     width: 60px;
     height: 3px;
-    background: #d4a849;
+    background: var(--gold);
     margin: 15px auto 30px;
+    border-radius: 3px;
 }
 
 .section-subtitle {
@@ -212,80 +220,128 @@ body {
 /* ============================================
    CARDS DE MEMBROS
    ============================================ */
-.membro-card {
-    background: #14141f;
+.card-membro {
+    background: var(--card);
     border: 1px solid #2a2a3a;
     border-radius: 12px;
-    padding: 25px;
+    padding: 20px;
+    transition: 0.3s;
     height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
-.membro-card:hover {
-    border-color: #d4a849;
+.card-membro:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.membro-card .avatar {
-    width: 60px;
-    height: 60px;
-    background: #d4a849;
+.card-membro-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    color: #0a0a12;
-    margin-bottom: 15px;
+    color: var(--dark);
+    margin-bottom: 10px;
 }
 
-.membro-card .card-title {
-    color: white;
+.card-membro-nome {
+    color: #fff;
     font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
 }
 
-.membro-card .email {
+.card-membro-email {
     color: #a09890;
+    font-size: 0.8rem;
+    margin-bottom: 2px;
 }
 
-.membro-card .email i {
-    color: #d4a849;
+.card-membro-email i {
+    color: var(--gold);
+    width: 16px;
 }
 
-.membro-card .telefone {
-    color: #f0d68a;
-    font-weight: 500;
+.card-membro-telefone {
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    margin-bottom: 6px;
 }
 
-.badge-membro {
-    background: rgba(212, 168, 73, 0.2);
-    color: #d4a849;
-    padding: 3px 12px;
+.card-membro-telefone i {
+    width: 16px;
+}
+
+.card-membro-badge {
+    background: rgba(212, 168, 73, 0.15);
+    color: var(--gold);
+    padding: 2px 12px;
     border-radius: 20px;
-    font-size: 0.75rem;
+    font-size: 0.6rem;
     display: inline-block;
-    margin-top: 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.card-membro-botoes {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+}
+
+/* ============================================
+   BOTÕES EDITAR + DELETAR
+   ============================================ */
+.btn-editar,
+.btn-deletar {
+    padding: 4px 14px !important;
+    font-size: 0.7rem !important;
+    border-radius: 4px !important;
+    border: none !important;
+    font-weight: 500 !important;
+    height: 28px !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    transition: 0.3s !important;
+}
+
+.btn-editar {
+    background: rgba(212, 168, 73, 0.15) !important;
+    color: var(--gold) !important;
+    border: 1px solid rgba(212, 168, 73, 0.3) !important;
+}
+
+.btn-editar:hover {
+    background: var(--gold) !important;
+    color: var(--dark) !important;
 }
 
 .btn-deletar {
-    background: rgba(220, 53, 69, 0.2);
-    color: #dc3545;
-    border: 1px solid rgba(220, 53, 69, 0.3);
-    padding: 5px 15px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
+    background: rgba(220, 53, 69, 0.15) !important;
+    color: #dc3545 !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
 }
 
 .btn-deletar:hover {
-    background: #dc3545;
-    color: white;
+    background: #dc3545 !important;
+    color: #fff !important;
 }
 
 /* ============================================
    BARRA DE PESQUISA
    ============================================ */
 .search-box {
-    background: #14141f;
+    background: var(--card);
     border-radius: 50px;
     border: 1px solid #2a2a3a;
     display: flex;
@@ -297,7 +353,7 @@ body {
     background: transparent;
     border: none;
     padding: 12px 20px;
-    color: white;
+    color: #fff;
     flex: 1;
     outline: none;
 }
@@ -307,71 +363,36 @@ body {
 }
 
 .search-box .btn-buscar {
-    background: #d4a849;
+    background: var(--gold);
     border: none;
     border-radius: 50px;
     padding: 10px 25px;
-    color: #0a0a12;
+    color: var(--dark);
     font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-/* ============================================
-   RODAPÉ
-   ============================================ */
-footer {
-    background: #0a0a12;
-    padding: 40px 0 20px;
-    margin-top: 50px;
-    border-top: 1px solid #1a1a2a;
-}
-
-footer h5 {
-    color: #d4a849;
-}
-
-footer p {
-    color: #888;
-}
-
-.footer-social a {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    background: #1a1a2a;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 40px;
-    color: #c8c0b8;
-    margin-right: 8px;
-}
-
-.footer-social a:hover {
-    background: #d4a849;
-    color: #0a0a12;
-}
-
-footer .footer-divider {
-    border-color: #1a1a2a;
-}
-
-footer .copyright {
-    color: #555;
+.search-box .btn-buscar:hover {
+    background: var(--gold-light);
 }
 
 /* ============================================
    CARDS DE SERVIÇOS
    ============================================ */
 .servico-card {
-    background: #14141f;
+    background: var(--card);
     border: 1px solid #2a2a3a;
     border-radius: 12px;
     overflow: hidden;
     height: 100%;
+    transition: 0.3s;
 }
 
 .servico-card:hover {
-    border-color: #d4a849;
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 .servico-card .img-wrapper {
@@ -390,12 +411,12 @@ footer .copyright {
 }
 
 .servico-card .card-title {
-    color: white;
+    color: #fff;
     font-weight: 700;
 }
 
 .servico-card .card-title i {
-    color: #d4a849;
+    color: var(--gold);
 }
 
 .servico-card .descricao {
@@ -405,7 +426,7 @@ footer .copyright {
 .servico-card .preco {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #d4a849;
+    color: var(--gold);
 }
 
 .servico-card .duracao {
@@ -413,7 +434,7 @@ footer .copyright {
 }
 
 .badge-disponivel {
-    background: rgba(40, 167, 69, 0.2);
+    background: rgba(40, 167, 69, 0.15);
     color: #28a745;
     padding: 4px 15px;
     border-radius: 20px;
@@ -426,7 +447,7 @@ footer .copyright {
    FORMULÁRIO
    ============================================ */
 .form-card {
-    background: #14141f;
+    background: var(--card);
     border: 1px solid #2a2a3a;
     padding: 40px;
     border-radius: 12px;
@@ -446,44 +467,45 @@ footer .copyright {
     border: 1px solid #2a2a3a;
     border-radius: 8px;
     padding: 10px 15px;
-    color: white;
+    color: #fff;
     width: 100%;
 }
 
 .form-card input:focus {
-    border-color: #d4a849;
+    border-color: var(--gold);
     outline: none;
 }
 
 .btn-salvar {
-    background: #d4a849;
-    color: #0a0a12;
+    background: var(--gold);
+    color: var(--dark);
     padding: 12px 40px;
     border: none;
     border-radius: 8px;
     font-weight: 700;
     width: 100%;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .btn-salvar:hover {
-    background: #f0d68a;
+    background: var(--gold-light);
 }
 
 /* ============================================
    SOBRE
    ============================================ */
 .sobre-card {
-    background: #14141f;
+    background: var(--card);
     border: 1px solid #2a2a3a;
     border-radius: 12px;
     padding: 25px;
-    border-left: 4px solid #d4a849;
+    border-left: 4px solid var(--gold);
     margin-bottom: 20px;
 }
 
 .sobre-card h4 {
-    color: #d4a849;
+    color: var(--gold);
 }
 
 .sobre-img {
@@ -492,9 +514,6 @@ footer .copyright {
     width: 100%;
 }
 
-/* ============================================
-   BOTÃO VOLTAR
-   ============================================ */
 .btn-voltar {
     background: rgba(255, 255, 255, 0.05);
     color: #c8c0b8;
@@ -503,9 +522,98 @@ footer .copyright {
     border: 1px solid rgba(255, 255, 255, 0.06);
     text-decoration: none;
     display: inline-block;
+    transition: 0.3s;
 }
 
 .btn-voltar:hover {
     background: rgba(255, 255, 255, 0.1);
-    color: white;
+    color: #fff;
+}
+
+/* ============================================
+   RODAPÉ
+   ============================================ */
+footer {
+    background: var(--dark);
+    padding: 40px 0 20px;
+    margin-top: 50px;
+    border-top: 1px solid #1a1a2a;
+}
+
+footer h5 {
+    color: var(--gold);
+}
+
+footer p {
+    color: #888;
+}
+
+.footer-social a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #1a1a2a;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    color: #c8c0b8;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+footer .footer-divider {
+    border-color: #1a1a2a;
+}
+
+footer .copyright {
+    color: #555;
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 80px 20px 60px;
+        min-height: auto;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .form-card {
+        padding: 25px;
+        margin: 0 15px;
+    }
+    .servico-card .img-wrapper {
+        height: 180px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+    .hero p {
+        font-size: 1rem;
+    }
+    .btn-hero {
+        padding: 12px 30px;
+    }
+    .section-title {
+        font-size: 1.4rem;
+    }
 }

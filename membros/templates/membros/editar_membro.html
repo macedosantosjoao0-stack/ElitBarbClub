@@ -1,0 +1,31 @@
+{% extends 'membros/base.html' %}
+{% load static %}
+
+{% block title %}Editar Membro - Barbearia{% endblock %}
+
+{% block content %}
+<div class="container mt-5 pt-3">
+
+    <h1 class="section-title text-center">
+        <i class="fas fa-user-edit"></i> Editar <span>Membro</span>
+    </h1>
+    <div class="section-divider"></div>
+    <p class="section-subtitle text-center">Editando: <strong>{{ membro.firstname }} {{ membro.lastname }}</strong></p>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn-salvar">
+                    <i class="fas fa-save"></i> Atualizar
+                </button>
+                <a href="{% url 'membros:home' %}" class="btn-voltar" style="text-align: center; line-height: 45px; text-decoration: none;">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

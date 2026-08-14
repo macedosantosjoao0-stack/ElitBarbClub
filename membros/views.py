@@ -45,3 +45,17 @@ def deletar_membro(request, id):
         membro.delete()
         return redirect('membros:home')
     return redirect('membros:home')
+
+def editar_membro(request, id):
+    """Edita um membro existente"""
+    membro = get_object_or_404(Membros, id=id)
+    
+    if request.method == "POST":
+        form = MembrosForm(request.POST, instance=membro)
+        if form.is_valid():
+            form.save()
+            return redirect('membros:home')
+    else:
+        form = MembrosForm(instance=membro)
+    
+    return render(request, 'membros/editar_membro.html', {'form': form, 'membro': membro})

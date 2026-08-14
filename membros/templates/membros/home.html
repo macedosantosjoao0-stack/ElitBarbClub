@@ -4,19 +4,25 @@
 {% block title %}Início - Barbearia{% endblock %}
 
 {% block content %}
+<!-- HERO -->
 <div class="hero">
     <div class="container">
         <h1>Bem-vindo à <span class="highlight">Barbearia</span></h1>
         <p>Estilo e tradição em cada corte</p>
+        <p style="color: #a09890; font-size: 1rem; letter-spacing: 3px; font-weight: 300;">DESDE 2024</p>
         <a href="{% url 'membros:servicos' %}" class="btn-hero">
             <i class="fas fa-scissors"></i> Ver Serviços
         </a>
+        <div class="hero-marca">
+            ELIT BARBER CLUB
+            <small>TRADIÇÃO. ESTILO. EXCELÊNCIA.</small>
+        </div>
     </div>
 </div>
 
-<div class="container">
-
-    <div class="row mb-5">
+<!-- BARRA DE PESQUISA -->
+<div class="container mt-4">
+    <div class="row mb-4">
         <div class="col-lg-6 mx-auto">
             <form method="GET" action="{% url 'membros:home' %}" class="search-box">
                 <input type="text" name="busca" placeholder="🔍 Buscar membro..." value="{{ busca }}">
@@ -32,26 +38,32 @@
         </div>
     </div>
 
+    <!-- TÍTULO -->
     <h2 class="section-title text-center">
-        <i class="fas fa-users icon"></i> Membros <span>Cadastrados</span>
-        <span class="badge" style="background: var(--gold); color: var(--primary); font-size: 1rem; margin-left: 10px;">
+        <i class="fas fa-users"></i> Membros Cadastrados
+        <span class="badge" style="background: var(--gold); color: var(--dark); font-size: 1rem; margin-left: 10px;">
             {{ membros.count }}
         </span>
     </h2>
     <div class="section-divider"></div>
     <p class="section-subtitle text-center">Conheça nossos clientes</p>
 
+    <!-- LISTA DE MEMBROS -->
     <div class="row">
         {% for membro in membros %}
-            <div class="col-md-4 mb-4">
-                <div class="membro-card">
-                    <div class="avatar">
-                        {{ membro.firstname|slice:":1" }}{{ membro.lastname|slice:":1" }}
-                    </div>
-                    <h5 class="card-title">{{ membro.firstname }} {{ membro.lastname }}</h5>
-                    <p class="email"><i class="fas fa-envelope"></i> {{ membro.email }}</p>
-                    <p class="telefone"><i class="fas fa-phone"></i> {{ membro.telefone|default:"Não informado" }}</p>
-                    <span class="badge-membro"><i class="fas fa-check-circle"></i> Ativo</span>
+        <div class="col-md-4 mb-4">
+            <div class="card-membro">
+                <div class="card-membro-avatar">
+                    {{ membro.firstname|slice:":1" }}{{ membro.lastname|slice:":1" }}
+                </div>
+                <h5 class="card-membro-nome">{{ membro.firstname }} {{ membro.lastname }}</h5>
+                <p class="card-membro-email"><i class="fas fa-envelope"></i> {{ membro.email }}</p>
+                <p class="card-membro-telefone"><i class="fas fa-phone"></i> {{ membro.telefone|default:"Não informado" }}</p>
+                <span class="card-membro-badge"><i class="fas fa-check-circle"></i> Ativo</span>
+                <div class="card-membro-botoes">
+                    <a href="{% url 'membros:editar_membro' membro.id %}" class="btn-editar">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
                     <form method="POST" action="{% url 'membros:deletar_membro' membro.id %}" style="display: inline;">
                         {% csrf_token %}
                         <button type="submit" class="btn-deletar" 
@@ -61,14 +73,14 @@
                     </form>
                 </div>
             </div>
+        </div>
         {% empty %}
-            <div class="col-12">
-                <div class="alert alert-info text-center" style="background: var(--card-bg); border: 1px solid rgba(255,255,255,0.04); color: #c8c0b8;">
-                    <i class="fas fa-info-circle"></i> Nenhum membro cadastrado ainda.
-                </div>
+        <div class="col-12">
+            <div class="alert alert-info text-center" style="background: var(--card-bg); border: 1px solid rgba(255,255,255,0.04); color: #c8c0b8;">
+                <i class="fas fa-info-circle"></i> Nenhum membro cadastrado ainda.
             </div>
+        </div>
         {% endfor %}
     </div>
-
 </div>
 {% endblock %}
